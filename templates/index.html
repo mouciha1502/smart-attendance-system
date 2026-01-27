@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>📌 Smart Attendance System</h2>
+    <p id="date"></p>
+
+    <div class="status" id="status">
+        Waiting for action
+    </div>
+
+    <button class="btn in" onclick="markIn()">MARK IN</button>
+    <button class="btn out" onclick="markOut()">MARK OUT</button>
+</div>
+
+<script>
+document.getElementById("date").innerText =
+    new Date().toDateString();
+
+function markIn() {
+    fetch("/mark_in")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("status").innerText =
+            data.status + " at " + (data.time || "");
+    });
+}
+
+function markOut() {
+    fetch("/mark_out")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("status").innerText =
+            data.status + " | " + (data.worked || "");
+    });
+}
+</script>
+
+</body>
+</html>
